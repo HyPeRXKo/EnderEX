@@ -5,6 +5,7 @@ import fr.infinitystudios.enderex.EnderEX;
 import fr.infinitystudios.enderex.Utils.*;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.block.EnderChest;
 import org.bukkit.entity.Player;

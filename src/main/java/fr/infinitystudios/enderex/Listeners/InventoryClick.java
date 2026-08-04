@@ -9,7 +9,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 public class InventoryClick implements Listener {
 
     @EventHandler
-    public  void onInventoryClick(InventoryClickEvent e) {
+    public void onInventoryClick(InventoryClickEvent e) {
         if(e.getInventory().getHolder(false) instanceof AdminEnderExChestHolder adminInv){
             Player p = (Player) e.getWhoClicked();
             if(!p.hasPermission("enderex.edit") || !p.isOp()){

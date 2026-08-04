@@ -188,6 +188,7 @@ public class InvUtils {
 
 
     public void HandleClosingChest(Player p, Inventory inv){
+        plugin.getLogger().info("Handling closing inventory for " + p.getName());
         if(inv.getHolder(false) instanceof AdminEnderExChestHolder adminInv){
             UUID chestOwner = adminInv.getTarget();
             if(EnderCache.contains(chestOwner)){

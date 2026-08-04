@@ -57,7 +57,7 @@ public class FileUtils {
             inv.setContents(loaded.getContents());
             return inv;
 
-        } catch (IOException | ClassNotFoundException | InvalidConfigurationException e) {
+        } catch (Exception e) {
             plugin.getLogger().severe("Error load chest for " + uuid.toString() + ": " + e.getMessage());
             // Fallback : inventaire vide
             return null;

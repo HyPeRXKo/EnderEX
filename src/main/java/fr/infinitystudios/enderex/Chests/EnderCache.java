@@ -35,6 +35,7 @@ public class EnderCache {
     }
 
     public static void saveAll() {
+        plugin.getLogger().info("Saving all inventory for " + CACHE.size());
         for (Map.Entry<UUID, Inventory> entry : CACHE.entrySet()) {
             save(entry.getKey());
         }

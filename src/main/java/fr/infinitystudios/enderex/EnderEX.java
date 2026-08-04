@@ -9,6 +9,8 @@ import fr.infinitystudios.enderex.Listeners.PlayerLogin;
 import fr.infinitystudios.enderex.Utils.*;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.geysermc.floodgate.api.FloodgateApi;
 
@@ -78,6 +80,7 @@ public final class EnderEX extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        closeallinvs();
         EnderCache.saveAll();
 
         try {
@@ -145,6 +148,26 @@ public final class EnderEX extends JavaPlugin {
         } else {
             return Platform.BEDROCK;
         }
+    }
+
+    private void closeallinvs(){
+        getLogger().info("Closing all inventories");
+        InvUtils invUtils = new InvUtils();
+        for(Player p: this.getServer().getOnlinePlayers()){
+            if(p.getOpenInventory().getTopInventory().getHolder(false) instanceof EnderExChestHolder instance){
+                Inventory inv = p.getOpenInventory().getTopInventory();
+                invUtils.HandleClosingChest(p, inv);
+                p.closeInventory();
+                getLogger().info("Closed and Saved inventory for " + p.getName());
+            }
+            else if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof AdminEnderExChestHolder instance){
+                Inventory inv = p.getOpenInventory().getTopInventory();
+                invUtils.HandleClosingChest(p, inv);
+                p.closeInventory();
+                getLogger().info("Closed and Saved inventory for " + p.getName());
+            }
+        }
+        getLogger().info("All inventories closed");
     }
 
 }
