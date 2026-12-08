@@ -158,13 +158,13 @@ public final class EnderEX extends JavaPlugin {
                 Inventory inv = p.getOpenInventory().getTopInventory();
                 invUtils.HandleClosingChest(p, inv);
                 p.closeInventory();
-                getLogger().info("Closed and Saved inventory for " + p.getName());
+                //getLogger().info("Closed and Saved inventory for " + p.getName());
             }
             else if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof AdminEnderExChestHolder instance){
                 Inventory inv = p.getOpenInventory().getTopInventory();
                 invUtils.HandleClosingChest(p, inv);
                 p.closeInventory();
-                getLogger().info("Closed and Saved inventory for " + p.getName());
+                //getLogger().info("Closed and Saved inventory for " + p.getName());
             }
         }
         getLogger().info("All inventories closed");

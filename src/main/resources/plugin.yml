@@ -2,7 +2,7 @@ name: EnderEX
 version: '${project.version}'
 softdepend: [Floodgate]
 main: fr.infinitystudios.enderex.EnderEX
-api-version: '1.21'
+api-version: '26.2'
 authors: [ InfinityStudios ]
 website: https://vlxproject.fr
 permissions:
